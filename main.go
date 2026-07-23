@@ -51,6 +51,7 @@ func main() {
 	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(event *application.ApplicationEvent) {
 		window := app.Window.NewWithOptions(application.WebviewWindowOptions{
 	//		StartState: application.WindowStateMinimised,
+			AlwaysOnTop: true,
 			IgnoreMouseEvents: true,
 			Frameless: true,
 			Title: "Window 1",

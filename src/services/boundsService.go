@@ -126,7 +126,7 @@ func (s *BoundsService)ListenForInputs() {
 				}
 				mouseclick.ClickDrag(s.Centre.X,s.Centre.Y, *down)
 				*down = !(*down);
-				application.Get().Event.Emit("Update") },
+				application.Get().Event.Emit("Drag", *down) },
 		},
 		{
 			Modifiers: mainMods,

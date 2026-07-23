@@ -55,12 +55,25 @@ function App() {
       Window.Hide()
     });
 
+    var can4 = Events.On('Drag', (val: any) => {
+      var down = Boolean(val?.data)
+      boundsUpdate(setBounds)
+      if (down) {
+        Reset()
+      } else {
+        Window.Hide()
+      }
+    });
+
+
+
     // Reload WML so it picks up the wml tags
     WML.Reload();
     return ( ()=>{
       can1()
       can2()
       can3()
+      can4()
     })
   }, []);
 
