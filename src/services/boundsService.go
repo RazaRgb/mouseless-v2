@@ -50,10 +50,6 @@ func NewBoundsService() *BoundsService {
 }
 
 func (s *BoundsService) Reset(){
-//	x:= application.Get().Screen.GetPrimary().WorkArea.X
-//	y:= application.Get().Screen.GetPrimary().WorkArea.Y
-
-
 
 	x2:= application.Get().Screen.GetPrimary().Size.Width
 	y2:= application.Get().Screen.GetPrimary().Size.Height
@@ -67,12 +63,6 @@ func (s *BoundsService) Reset(){
 	s.Centre.X = (x2)/2
 	s.Centre.Y = (y2)/2
 
-//	fmt.Printf("x: %v\n", x)
-//	fmt.Printf("y: %v\n", y)
-//	fmt.Printf("x2: %v\n", x2)
-//	fmt.Printf("y2: %v\n", y2)
-//	fmt.Printf("s.Centre.X: %v\n", s.Centre.X)
-//	fmt.Printf("s.Centre.Y: %v\n", s.Centre.Y)
 }
 
 func (s *BoundsService) UpdateBounds(cmd string){
@@ -108,7 +98,6 @@ func (s *BoundsService)ListenForInputs() {
 		Key hotkey.Key
 		Action func(...any)
 	}
-	//mainMods := []hotkey.Modifier{hotkey.ModCtrl, hotkey.ModShift}
 
 	mainMods := getMainMods()
 
@@ -123,6 +112,21 @@ func (s *BoundsService)ListenForInputs() {
 				}
 				application.Get().Event.Emit("Engage", v)
 			},
+		},
+		{
+			Modifiers: mainMods,
+			Key: hotkey.KeyF18,
+			Action: func(val ...any) {
+				if (len(val)!=1){
+					slog.Error("Incorrect val len in clickdrag ")
+				}
+				down, ok := val[0].(*bool)
+				if (!ok){
+					slog.Error("Incorrect type passed in shortcut action")
+				}
+				mouseclick.ClickDrag(s.Centre.X,s.Centre.Y, *down)
+				*down = !(*down);
+				application.Get().Event.Emit("Update") },
 		},
 		{
 			Modifiers: mainMods,
@@ -158,9 +162,16 @@ func (s *BoundsService)ListenForInputs() {
 		{
 			Modifiers: mainMods,
 			Key: hotkey.KeyF19,
-			Action: func(...any) {
+		Action: func(...any) {
 				mouseclick.ClickAt(s.Centre.X,s.Centre.Y)
 				application.Get().Event.Emit("Done") },
+		},
+		{
+			Modifiers: mainMods,
+			Key: hotkey.KeyF13,
+		Action: func(...any) {
+				mouseclick.ClickUpAt(s.Centre.X,s.Centre.Y)
+				application.Get().Event.Emit("Update") },
 		},
 	}
 
@@ -207,6 +218,29 @@ func (s *BoundsService)ListenForInputs() {
 			}(hk,sc.Action, ctx)
 
 			continue
+		} else if (i==1) {
+			go func (h *hotkey.Hotkey, action func(... any), ctx context.Context)  {
+				defer func () {
+					err := h.Unregister()
+					if err != nil {
+						slog.Error("Unable to unregister shortcut", "Err", err)
+						return
+					}
+				}()
+
+				keyPressChan := h.Keydown()
+				down := false
+
+				for {
+					select {
+					case <-keyPressChan :
+						action(&down)
+					case <-ctx.Done():
+						return
+					}
+				}
+
+			}(hk, sc.Action, ctx)
 		} else {
 			go func (h *hotkey.Hotkey, action func(... any), ctx context.Context)  {
 				defer func () {

@@ -49,7 +49,7 @@ func main() {
 	})
 
 	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(event *application.ApplicationEvent) {
-		app.Window.NewWithOptions(application.WebviewWindowOptions{
+		window := app.Window.NewWithOptions(application.WebviewWindowOptions{
 	//		StartState: application.WindowStateMinimised,
 			IgnoreMouseEvents: true,
 			Frameless: true,
@@ -73,7 +73,7 @@ func main() {
 			URL:              "/",
 
 		})
-		//window.Hide()
+		window.Hide()
 	})
 
 	app.Event.OnApplicationEvent(events.Common.ApplicationStarted, func(event *application.ApplicationEvent) {

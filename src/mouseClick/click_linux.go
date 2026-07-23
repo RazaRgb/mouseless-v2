@@ -49,3 +49,21 @@ func GetDPR() float64 {
 	// 3. Fallback to 1.0 if scaling isn't set or detectable
 	return 1.0
 }
+//TODO:
+func ClickDownAt(x, y int) error {
+	// Requires 'xdotool' installed on the Linux system
+	x = int(float64(x)*Dpr)
+	y = int(float64(y)*Dpr)
+	cmd := exec.Command("xdotool", "mousemove", fmt.Sprint(x), fmt.Sprint(y), "click", "1")
+	return cmd.Run()
+}
+func ClickUpAt(x, y int) error {
+	// Requires 'xdotool' installed on the Linux system
+	x = int(float64(x)*Dpr)
+	y = int(float64(y)*Dpr)
+	cmd := exec.Command("xdotool", "mousemove", fmt.Sprint(x), fmt.Sprint(y), "click", "1")
+	return cmd.Run()
+}
+func ClickDrag(x, y int, down bool) error {
+	return nil
+}

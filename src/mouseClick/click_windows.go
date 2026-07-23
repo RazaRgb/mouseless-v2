@@ -1,7 +1,9 @@
 //go:build windows
+
 package mouseclick
 
 import (
+	"fmt"
 	"syscall"
 	"time"
 )
@@ -29,6 +31,40 @@ func ClickAt(x, y int) error {
 	procMouseEvent.Call(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
 	return nil
 }
+
+func ClickDrag(x, y int, down bool) error {
+
+	x = int(float64(x)*Dpr*1.5)
+	y = int(float64(y)*Dpr*1.5)
+
+	procSetCursorPos.Call(uintptr(x), uintptr(y))
+	time.Sleep(20 * time.Millisecond)
+
+	if (down) {
+		procMouseEvent.Call(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
+		time.Sleep(40 * time.Millisecond)
+	} else {
+		procMouseEvent.Call(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0)
+		time.Sleep(40 * time.Millisecond)
+	}
+	procSetCursorPos.Call(uintptr(x+5), uintptr(y+5))
+	time.Sleep(20 * time.Millisecond)
+
+	fmt.Println("click down", down)
+	return nil
+}
+
+func ClickUpAt(x, y int) error {
+
+	x = int(float64(x)*Dpr*1.5)
+	y = int(float64(y)*Dpr*1.5)
+
+	procSetCursorPos.Call(uintptr(x), uintptr(y))
+	procMouseEvent.Call(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
+	fmt.Println("click up")
+	return nil
+}
+
 
 
 func GetDPR() float64 {
