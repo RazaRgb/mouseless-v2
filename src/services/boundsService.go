@@ -3,8 +3,6 @@ package services
 import (
 	mouseclick "changeme/src/mouseClick"
 	"context"
-	"fmt"
-	"log/slog"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"golang.design/x/hotkey"
@@ -45,7 +43,6 @@ func NewBoundsService() *BoundsService {
 			Y: y2,
 		},
 	}
-	fmt.Println("dawg")
 	return &ret
 }
 
@@ -69,25 +66,16 @@ func (s *BoundsService) UpdateBounds(cmd string){
 	switch cmd {
 	case "UP":
 		s.Maxi.Y = s.Centre.Y
-		fmt.Printf("up")
 	case "DOWN":
 		s.Mini.Y = s.Centre.Y
-		fmt.Printf("down")
 	case "LEFT":
 		s.Maxi.X = s.Centre.X
-		fmt.Printf("left")
 	case "RIGHT":
 		s.Mini.X = s.Centre.X
-		fmt.Printf("right")
 	}
 
 	s.Centre.X = (s.Maxi.X + s.Mini.X)/2
 	s.Centre.Y = (s.Maxi.Y + s.Mini.Y)/2
-
-	fmt.Printf("s.Maxi: %v\n", s.Maxi)
-	fmt.Printf("s.Mini: %v\n", s.Mini)
-
-	fmt.Printf("s.Centre: %v\n", s.Centre)
 }
 
 func (s *BoundsService)ListenForInputs() {
@@ -108,7 +96,7 @@ func (s *BoundsService)ListenForInputs() {
 			Action: func(val ...any) {
 				v, ok := val[0].(bool)
 				if !ok {
-					slog.Error("Incorrect type passed in shortcut action")
+					return
 				}
 				application.Get().Event.Emit("Engage", v)
 			},
@@ -118,11 +106,11 @@ func (s *BoundsService)ListenForInputs() {
 			Key: hotkey.KeyF18,
 			Action: func(val ...any) {
 				if (len(val)!=1){
-					slog.Error("Incorrect val len in clickdrag ")
+					return
 				}
 				down, ok := val[0].(*bool)
 				if (!ok){
-					slog.Error("Incorrect type passed in shortcut action")
+					return
 				}
 				mouseclick.ClickDrag(s.Centre.X,s.Centre.Y, *down)
 				*down = !(*down);
@@ -170,9 +158,10 @@ func (s *BoundsService)ListenForInputs() {
 			Modifiers: mainMods,
 			Key: hotkey.KeyF13,
 		Action: func(...any) {
-				mouseclick.ClickUpAt(s.Centre.X,s.Centre.Y)
-				application.Get().Event.Emit("Update") },
+				mouseclick.RightClickAt(s.Centre.X,s.Centre.Y)
+				application.Get().Event.Emit("Done") },
 		},
+
 	}
 
 	for i, sc := range shortcuts {
@@ -181,7 +170,8 @@ func (s *BoundsService)ListenForInputs() {
 
 		err := hk.Register()
 		if err != nil {
-			slog.Error("Unable to register shortcut", "Err", err)
+			cancel()
+			return
 		}
 
 		if (i==0){
@@ -189,7 +179,7 @@ func (s *BoundsService)ListenForInputs() {
 				defer func () {
 					err := h.Unregister()
 					if err != nil {
-						slog.Error("Unable to unregister shortcut", "Err", err)
+						cancel()
 						return
 					}
 				}()
@@ -203,13 +193,11 @@ func (s *BoundsService)ListenForInputs() {
 						case <-keyDownChan:
 							if(!val){
 								val = true
-								fmt.Println("mod down")
 								action(val)
 							}
 						case <-keyUpChan:
 							val = false
 							action(val)
-							fmt.Println("mod up")
 						case <-ctx.Done():
 							return
 					}
@@ -223,7 +211,7 @@ func (s *BoundsService)ListenForInputs() {
 				defer func () {
 					err := h.Unregister()
 					if err != nil {
-						slog.Error("Unable to unregister shortcut", "Err", err)
+						cancel()
 						return
 					}
 				}()
@@ -246,7 +234,6 @@ func (s *BoundsService)ListenForInputs() {
 				defer func () {
 					err := h.Unregister()
 					if err != nil {
-						slog.Error("Unable to unregister shortcut", "Err", err)
 						return
 					}
 				}()

@@ -1,9 +1,3 @@
-:root {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-        sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-}
-
-* { box-sizing: border-box; }
 
 html {
     background: transparent;
@@ -18,14 +12,6 @@ body {
     display: grid;
     position: absolute;
     background-color: #ffffff00;
-
-    top: 100px;
-    left: 100px;
-
-    width: 100px;
-    height: 100px;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
 }
 
 .cursor {

@@ -3,9 +3,6 @@ package main
 import (
 	"changeme/src/services"
 	"embed"
-	"fmt"
-	"log/slog"
-	"os"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/wailsapp/wails/v3/pkg/events"
@@ -14,22 +11,7 @@ import (
 //go:embed frontend/dist
 var assets embed.FS
 
-func init() {
-
-}
-
 func main() {
-	{ // slog setup
-		file, err := os.OpenFile("./app.log", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644)
-		if err != nil {
-			fmt.Printf("errored while opening log file %+v\n", err)
-			return
-		}
-
-		Applogger := slog.New(slog.NewTextHandler(file, nil))
-		slog.SetDefault(Applogger)
-
-	}
 
 	bounds := services.NewBoundsService()
 
@@ -84,7 +66,6 @@ func main() {
 	err := app.Run()
 
 	if err != nil {
-		slog.Error("Errored", "Err", err)
 		return
 	}
 }

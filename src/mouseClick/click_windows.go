@@ -18,6 +18,8 @@ var (
 const (
 	MOUSEEVENTF_LEFTDOWN = 0x0002
 	MOUSEEVENTF_LEFTUP   = 0x0004
+	MOUSEEVENTF_RIGHTDOWN = 0x0008
+    MOUSEEVENTF_RIGHTUP   = 0x0010
 )
 
 func ClickAt(x, y int) error {
@@ -54,16 +56,28 @@ func ClickDrag(x, y int, down bool) error {
 	return nil
 }
 
-func ClickUpAt(x, y int) error {
+func RightClickAt(x, y int) error {
 
-	x = int(float64(x)*Dpr*1.5)
-	y = int(float64(y)*Dpr*1.5)
+	x = int(float64(x) * Dpr * 1.5)
+	y = int(float64(y) * Dpr * 1.5)
 
 	procSetCursorPos.Call(uintptr(x), uintptr(y))
-	procMouseEvent.Call(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
-	fmt.Println("click up")
+	procMouseEvent.Call(MOUSEEVENTF_RIGHTDOWN, 0, 0, 0, 0)
+	time.Sleep(40 * time.Millisecond)
+	procMouseEvent.Call(MOUSEEVENTF_RIGHTUP, 0, 0, 0, 0)
 	return nil
 }
+
+//func ClickUpAt(x, y int) error {
+//
+//	x = int(float64(x)*Dpr*1.5)
+//	y = int(float64(y)*Dpr*1.5)
+//
+//	procSetCursorPos.Call(uintptr(x), uintptr(y))
+//	procMouseEvent.Call(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
+//	fmt.Println("click up")
+//	return nil
+//}
 
 
 

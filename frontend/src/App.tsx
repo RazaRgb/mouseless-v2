@@ -1,8 +1,6 @@
 import { Events, Window, WML} from "@wailsio/runtime";
 import { useEffect, useState } from "react";
 
-//import {Reset, UpdateBounds, ListenForInputs} from "../bindings/changeme/src/services/boundsservice.js"
-
 import {GetBounds, ListenForInputs, Reset} from "../bindings/changeme/src/services/boundsservice.ts"
 import {Bounds} from "../bindings/changeme/src/services/models.ts"
 
@@ -13,12 +11,6 @@ async function boundsUpdate(setBounds: React.Dispatch<React.SetStateAction<Bound
   } catch (err) {
     console.error(err)
   }
-
-  //GetBounds().then( (data)=> {
-  //  setBounds(data)
-  //}).catch((err)=>{
-  //    console.error(err)
-  //  })
 }
 
 function App() {
@@ -77,126 +69,41 @@ function App() {
     })
   }, []);
 
+
+  const RETICLE_POSITIONS = [
+    { align: 'center', justify: 'center' },
+    { align: 'start',  justify: 'start' },
+    { align: 'start',  justify: 'end' },
+    { align: 'end',    justify: 'start' },
+    { align: 'end',    justify: 'end' },
+  ];
+
+
   return (
-    <>
-      <main className="container">
-        <div className='bounds' style={{
-          top:bounds.Mini.Y,
-          left: bounds.Mini.X, 
-          width: (bounds.Maxi.X - bounds.Mini.X),
-          height: (bounds.Maxi.Y - bounds.Mini.Y),
-          backgroundColor: "transparent"
-        }}>
-          <div className="cursor" style={{
-            height: 10,
-            width: 1,
+    <main className="container">
+      <div
+        className="bounds"
+        style={{
+          top: bounds.Mini.Y,
+          left: bounds.Mini.X,
+          width: bounds.Maxi.X - bounds.Mini.X,
+          height: bounds.Maxi.Y - bounds.Mini.Y,
+          backgroundColor: 'transparent',
+        }}
+      >
+        <div className="guides V" />
+        <div className="guides H" />
 
-            position: "absolute",
-            alignSelf: "center",
-            justifySelf: "center",
-
-          }}>
-          </div>
-          <div className="cursor" style={{
-            height: 1,
-            width: 10,
-
-            position: "absolute",
-            alignSelf: "center",
-            justifySelf: "center",
-
-          }}>
-          </div>
-
-          <div className="guides V">
-          </div>
-          <div className="guides H">
-          </div>
-
-
-
-          <div className="cursor" style={{
-            height: 3,
-            width: 10,
-
-            position: "absolute",
-            alignSelf: "end",
-            justifySelf: "end",
-          }}>
-          </div>
-          <div className="cursor" style={{
-            height: 10,
-            width: 3,
-
-            position: "absolute",
-            alignSelf: "end",
-            justifySelf: "end",
-          }}>
-          </div>
-
-
-          <div className="cursor" style={{
-            height: 3,
-            width: 10,
-
-            position: "absolute",
-            alignSelf: "end",
-            justifySelf: "start",
-          }}>
-          </div>
-          <div className="cursor" style={{
-            height: 10,
-            width: 3,
-
-            position: "absolute",
-            alignSelf: "end",
-            justifySelf: "start",
-          }}>
-          </div>
-
-
-          <div className="cursor" style={{
-            height: 3,
-            width: 10,
-
-            position: "absolute",
-            alignSelf: "start",
-            justifySelf: "end",
-          }}>
-          </div>
-          <div className="cursor" style={{
-            height: 10,
-            width: 3,
-
-            position: "absolute",
-            alignSelf: "start",
-            justifySelf: "end",
-          }}>
-          </div>
-
-          <div className="cursor" style={{
-            height: 3,
-            width: 10,
-
-            position: "absolute",
-            alignSelf: "start",
-            justifySelf: "start",
-          }}>
-          </div>
-          <div className="cursor" style={{
-            height: 10,
-            width: 3,
-
-            position: "absolute",
-            alignSelf: "start",
-            justifySelf: "start",
-          }}>
-          </div>
-
-        </div>
-      </main>
-    </>
-  )
+        {RETICLE_POSITIONS.map(({ align, justify }, i) => (
+          <div key={i} style={{ display: 'contents' }}>
+            <div className="cursor" style={{ position: 'absolute', height: 10, width: 1, 
+              alignSelf: align, justifySelf: justify }} />
+            <div className="cursor" style={{ position: 'absolute', height: 1, width: 10, alignSelf: 
+              align, justifySelf: justify }} /></div>
+        ))}
+      </div>
+    </main>
+  );
 }
 
 export default App
