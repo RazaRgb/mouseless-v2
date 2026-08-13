@@ -68,6 +68,13 @@ func RightClickAt(x, y int) error {
 	return nil
 }
 
+func MouseMoveAt(x,y int) error {
+	x = int(float64(x) * Dpr * 1.5)
+	y = int(float64(y) * Dpr * 1.5)
+	procSetCursorPos.Call(uintptr(x), uintptr(y))
+	return nil
+}
+
 //func ClickUpAt(x, y int) error {
 //
 //	x = int(float64(x)*Dpr*1.5)

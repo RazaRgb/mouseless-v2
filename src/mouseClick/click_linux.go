@@ -73,6 +73,13 @@ func ClickUpAt(x, y int) error {
 	cmd := exec.Command("xdotool", "mousemove", fmt.Sprint(x), fmt.Sprint(y), "click", "1")
 	return cmd.Run()
 }
+
+func MouseMoveAt(x,y int) error {
+	// TODO:
+	return nil
+}
+
 func ClickDrag(x, y int, down bool) error {
+	// TODO:
 	return nil
 }

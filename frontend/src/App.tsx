@@ -96,11 +96,14 @@ function App() {
 
         {RETICLE_POSITIONS.map(({ align, justify }, i) => (
           <div key={i} style={{ display: 'contents' }}>
-            <div className="cursor" style={{ position: 'absolute', height: 10, width: 1, 
-              alignSelf: align, justifySelf: justify }} />
-            <div className="cursor" style={{ position: 'absolute', height: 1, width: 10, alignSelf: 
-              align, justifySelf: justify }} /></div>
+            <div className="cursor" style={{ position: 'absolute', height: 14, width: 2, alignSelf: align, justifySelf: justify }} />
+            <div className="cursor" style={{ position: 'absolute', height: 2, width: 14, alignSelf: align, justifySelf: justify }} />
+            <div className="cursorBlack" style={{ position: 'absolute', height: 2, width: 8, alignSelf: align, justifySelf: justify}} />
+            <div className="cursorBlack" style={{ position: 'absolute', height: 8, width: 2, alignSelf: align, justifySelf: justify}} />
+          </div>
         ))}
+
+        <div className="red_dot" />
       </div>
     </main>
   );

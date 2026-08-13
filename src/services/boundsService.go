@@ -161,6 +161,20 @@ func (s *BoundsService)ListenForInputs() {
 				mouseclick.RightClickAt(s.Centre.X,s.Centre.Y)
 				application.Get().Event.Emit("Done") },
 		},
+		{
+			Modifiers: mainMods,
+			Key: hotkey.Key(keyCode.F21),
+		Action: func(...any) {
+				mouseclick.MouseMoveAt(s.Centre.X,s.Centre.Y)
+				application.Get().Event.Emit("Done") },
+		},
+		{
+			Modifiers: mainMods,
+			Key: hotkey.Key(keyCode.F22),
+		Action: func(...any) {
+				mouseclick.MouseMoveAt(s.Centre.X,s.Centre.Y)
+				application.Get().Event.Emit("Done") },
+		},
 
 	}
 
