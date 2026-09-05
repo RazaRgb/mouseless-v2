@@ -88,7 +88,10 @@ func (s *BoundsService)ListenForInputs() {
 	}
 
 	mainMods := getMainMods()
+	//shiftMod := []hotkey.Modifier{hotkey.ModShift}
 
+
+	const scrollamt = 1
 	shortcuts := []shortcut{
 		{
 			Modifiers: mainMods,
@@ -175,6 +178,38 @@ func (s *BoundsService)ListenForInputs() {
 				mouseclick.MouseMoveAt(s.Centre.X,s.Centre.Y)
 				application.Get().Event.Emit("Done") },
 		},
+
+		// scrolling bindings
+		{
+			Modifiers: mainMods,
+			Key: hotkey.Key6,
+		Action: func(...any) {
+				mouseclick.ScrollLeft(scrollamt)
+				application.Get().Event.Emit("Done") },
+		},
+		{
+			Modifiers: mainMods,
+			Key: hotkey.Key9,
+		Action: func(...any) {
+				mouseclick.ScrollRight(scrollamt)
+				application.Get().Event.Emit("Done") },
+		},
+		{
+			Modifiers: mainMods,
+			Key: hotkey.Key7,
+		Action: func(...any) {
+				mouseclick.ScrollDown(scrollamt)
+				application.Get().Event.Emit("Done") },
+		},
+		{
+			Modifiers: mainMods,
+			Key: hotkey.Key8,
+		Action: func(...any) {
+				mouseclick.ScrollUp(scrollamt)
+				application.Get().Event.Emit("Done") },
+		},
+
+
 
 	}
 

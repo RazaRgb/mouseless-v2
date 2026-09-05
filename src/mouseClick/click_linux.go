@@ -83,3 +83,27 @@ func ClickDrag(x, y int, down bool) error {
 	// TODO:
 	return nil
 }
+
+// ScrollUp moves the wheel forward (away from the user)
+func ScrollUp(clicks int) error {
+	cmd := exec.Command("xdotool", "click", "--repeat", fmt.Sprint(clicks), "4")
+	return cmd.Run()
+}
+
+// ScrollDown moves the wheel backward (toward the user)
+func ScrollDown(clicks int) error {
+	cmd := exec.Command("xdotool", "click", "--repeat", fmt.Sprint(clicks), "5")
+	return cmd.Run()
+}
+
+// ScrollLeft moves the horizontal wheel to the left
+func ScrollLeft(clicks int) error {
+	cmd := exec.Command("xdotool", "click", "--repeat", fmt.Sprint(clicks), "6")
+	return cmd.Run()
+}
+
+// ScrollRight moves the horizontal wheel to the right
+func ScrollRight(clicks int) error {
+	cmd := exec.Command("xdotool", "click", "--repeat", fmt.Sprint(clicks), "7")
+	return cmd.Run()
+}

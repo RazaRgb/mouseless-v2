@@ -19,7 +19,10 @@ const (
 	MOUSEEVENTF_LEFTDOWN = 0x0002
 	MOUSEEVENTF_LEFTUP   = 0x0004
 	MOUSEEVENTF_RIGHTDOWN = 0x0008
-    MOUSEEVENTF_RIGHTUP   = 0x0010
+	MOUSEEVENTF_RIGHTUP   = 0x0010
+	MOUSEEVENTF_WHEEL  = 0x0800
+	MOUSEEVENTF_HWHEEL = 0x1000
+	WHEEL_DELTA        = 120
 )
 
 func ClickAt(x, y int) error {
@@ -72,6 +75,33 @@ func MouseMoveAt(x,y int) error {
 	x = int(float64(x) * Dpr * 1.5)
 	y = int(float64(y) * Dpr * 1.5)
 	procSetCursorPos.Call(uintptr(x), uintptr(y))
+	return nil
+}
+
+// ScrollUp moves the wheel forward (away from the user)
+func ScrollUp(clicks int) error {
+	procMouseEvent.Call(MOUSEEVENTF_WHEEL, 0, 0, uintptr(clicks*WHEEL_DELTA), 0)
+	return nil
+}
+
+// ScrollDown moves the wheel backward (toward the user)
+func ScrollDown(clicks int) error {
+	// Cast to uint32 to safely pass the negative integer representation to uintptr
+	scrollAmount := uint32(int32(-clicks * WHEEL_DELTA))
+	procMouseEvent.Call(MOUSEEVENTF_WHEEL, 0, 0, uintptr(scrollAmount), 0)
+	return nil
+}
+
+// ScrollRight moves the horizontal wheel to the right
+func ScrollRight(clicks int) error {
+	procMouseEvent.Call(MOUSEEVENTF_HWHEEL, 0, 0, uintptr(clicks*WHEEL_DELTA), 0)
+	return nil
+}
+
+// ScrollLeft moves the horizontal wheel to the left
+func ScrollLeft(clicks int) error {
+	scrollAmount := uint32(int32(-clicks * WHEEL_DELTA))
+	procMouseEvent.Call(MOUSEEVENTF_HWHEEL, 0, 0, uintptr(scrollAmount), 0)
 	return nil
 }
 
